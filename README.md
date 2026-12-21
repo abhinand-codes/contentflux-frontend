@@ -1,38 +1,39 @@
-# contentflux-ui
+<div align="center">
 
-This template should help get you started developing with Vue 3 in Vite.
+# ContentFlux UI
 
-## Recommended IDE Setup
+**Vue 3 frontend for ContentFlux: an admin console for managing blogs and a reader feed that separates new from already-read posts.**
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Pinia](https://img.shields.io/badge/State-Pinia-FFD859?style=flat-square)
 
-## Recommended Browser Setup
+API: [contentflux-backend](https://github.com/abhinand-codes/contentflux-backend) (Laravel 12)
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+</div>
 
-## Customize configuration
+## Features
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **Two experiences, one app:** `AdminLayout` for admins and `UserLayout` for readers, chosen by role after login.
+- **Admin:** dashboard, blog list, create and edit views, and a confirm modal for destructive actions.
+- **Reader:** feed of unseen blogs, a "seen" history, and a blog detail view that records the view.
+- **Route guards** (`router/guards.js`) keep each role in its own area.
+- **Pinia stores** for auth and toast notifications; a shared Axios client in `src/api/http.js`.
 
-## Project Setup
+## Run locally
 
-```sh
+Requires Node 20.19+ or 22.12+ and the API running locally.
+
+```bash
+git clone https://github.com/abhinand-codes/contentflux-frontend.git
+cd contentflux-frontend
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+Point `src/api/http.js` at your API base URL if it isn't the default.
 
-```sh
-npm run build
-```
+## Roadmap
+
+- Remove leftover Vue starter components
+- Component and e2e tests
